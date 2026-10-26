@@ -239,7 +239,8 @@
     "remote.SSH.logLevel": "trace",
     "remote.SSH.remotePlatform": {
         "akebono": "linux",
-        "ayame": "linux"
+        "ayame": "linux",
+        "wakaba": "linux"
     },
     "chat.viewSessions.orientation": "stacked"
 }
