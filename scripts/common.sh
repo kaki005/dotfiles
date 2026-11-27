@@ -13,6 +13,11 @@ __ln() {(
 
 # シンボリックリンクを削除
 __unlink() {(
+    # シンボリックリンク以外(実ファイル)は誤削除防止のため触らない
+    if [ ! -L "$1" ]; then
+        [ -e "$1" ] && echo "skip (not a symlink): \"$1\"" >&2
+        return 0
+    fi
     unlink "$1" && echo "unlink: \"$1\""
 )}
 

@@ -1,0 +1,14 @@
+#!/bin/bash
+# pueue add のラッパー。タスク内で環境変数 PUEUE_TASK_ID から自分のタスクIDを読めるようにする。
+# 使い方: padd [pueue add のオプション] -- <command>
+#   例: padd -g gpu -- python train.py
+# 注意: pueue restart で別IDとして再実行すると古いIDが残るので、restart は -i (in-place) を使う。
+set -eu
+
+id=$(pueue add --stashed --print-task-id "$@")
+if ! pueue env set "$id" PUEUE_TASK_ID "$id" >/dev/null; then
+    echo "padd: PUEUE_TASK_ID の設定に失敗しました。タスク $id は stash されたままです。" >&2
+    exit 1
+fi
+pueue enqueue "$id" >/dev/null
+echo "$id"

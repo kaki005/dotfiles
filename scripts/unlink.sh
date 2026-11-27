@@ -19,8 +19,8 @@ done
 
 # macなら
 if [ "$(uname)" = "Darwin" ]; then 
-    __unlink ~/dotfiles/dotfiles/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json
-    __unlink ~/dotfiles/dotfiles/vscode/keybindings.json ~/Library/Application\ Support/Code/User/keybindings.json
-    __unlink ~/dotfiles/dotfiles/vscode/locale.json ~/Library/Application\ Support/Code/User/locale.json
-    __unlink ~/dotfiles/dotfiles/vscode/snippets ~/Library/Application\ Support/Code/User/snippets
+    __unlink ~/Library/Application\ Support/Code/User/settings.json
+    __unlink ~/Library/Application\ Support/Code/User/keybindings.json
+    __unlink ~/Library/Application\ Support/Code/User/locale.json
+    __unlink ~/Library/Application\ Support/Code/User/snippets
 fi

@@ -6,10 +6,29 @@
   brew bundle --global # install new package from ~/.Brewfile
   brew update
   brew upgrade --yes
+  brew cleanup
 
   log_info "update mise"
   mise install
   mise upgrade
+
+  log_info "update zebar (pnpm-lock.yaml)"
+  pnpm -C ~/dotfiles/dotfiles/windows/.glzr/zebar/bar update --lockfile-only
+
+  log_info "update visidata (uv.lock)"
+  uv lock --upgrade --project ~/dotfiles/dotfiles/visidata
+
+  log_info "update zinit plugins"
+  zsh -c 'source ~/.local/share/zinit/zinit.git/zinit.zsh && zinit self-update && zinit update --all --parallel'
+
+  log_info "update nvim plugins"
+  nvim --headless -c 'autocmd User PackerComplete quitall' -c 'PackerSync'
+
+  log_info "update tldr"
+  tldr --update
+
+  log_info "update tex live"
+  sudo tlmgr update --self --all
 
   log_info "update mas"
   mas upgrade
