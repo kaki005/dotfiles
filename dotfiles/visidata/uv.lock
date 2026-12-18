@@ -34,8 +34,8 @@ wheels = [
 
 [[package]]
 name = "visidata"
-version = "3.5"
-source = { git = "https://github.com/saulpw/visidata.git?rev=develop#b59251b717744276359a5dc5a3d5a97c6864cea6" }
+version = "3.5.1"
+source = { git = "https://github.com/saulpw/visidata.git?rev=develop#6adcc4f3b96d8d34898faca820d7bce9cc98d423" }
 dependencies = [
     { name = "python-dateutil" },
     { name = "standard-mailcap" },
